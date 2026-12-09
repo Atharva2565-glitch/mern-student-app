@@ -3,40 +3,42 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
+const studentRoutes = require("./routes/studentRoutes");
+
 const app = express();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
 
-// MongoDB Connection
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("MongoDB Connected Successfully");
-  })
-  .catch((error) => {
-    console.log("MongoDB Connection Error:", error);
-  });
+// MongoDB Connection (guarded so the server still starts — with a clear
+// warning — when MONGO_URI is not configured yet)
+if (process.env.MONGO_URI) {
+  mongoose
+    .connect(process.env.MONGO_URI)
+    .then(() => {
+      console.log("MongoDB Connected Successfully");
+    })
+    .catch((error) => {
+      console.log("MongoDB Connection Error:", error.message);
+    });
+} else {
+  console.warn(
+    "MONGO_URI is not set — database routes will fail until it is configured. See backend/.env.example"
+  );
+}
 
 // Test Route
 app.get("/", (req, res) => {
   res.send("MERN Backend is Running Successfully");
 });
 
-// Example API
-app.get("/api/students", (req, res) => {
-  res.json([
-    {
-      id: 1,
-      name: "Amit",
-      course: "BCA"
-    },
-    {
-      id: 2,
-      name: "Sneha",
-      course: "BCA"
-    }
-  ]);
+// Student API (real CRUD against MongoDB)
+app.use("/api/students", studentRoutes);
+
+// 404 handler
+app.use((req, res) => {
+  res.status(404).json({ message: "Route not found" });
 });
 
 // Port
