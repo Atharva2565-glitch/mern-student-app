@@ -9,12 +9,15 @@ A full-stack student management app: a React frontend talks to an Express + Mong
 ## Features
 
 - **List** students from MongoDB (`GET /api/students`)
-- **Add** a student via the form (`POST /api/students`)
-- **Edit** inline — the form pre-fills, then `PUT /api/students/:id`
-- **Delete** with confirmation (`DELETE /api/students/:id`)
-- Validation on client and server (required name/course, Mongo ObjectId checks, 400/404 handling)
-- Loading, error and empty states in the UI
-- Environment-based config (`.env.example` provided for both sides)
+- **Add** a student via a modal form (`POST /api/students`) — with course suggestions, optional email + age, and inline field errors
+- **Edit** in the same modal — the form pre-fills, then `PUT /api/students/:id`
+- **Delete** with a confirmation modal (`DELETE /api/students/:id`)
+- **Dashboard stats** — total students, courses, added this week, average age
+- **Search, filter & sort** — live search (name/course/email), filter by course, sort newest/name/course
+- **Colorful avatars + course chips**, **Export CSV** of the visible list, toast notifications
+- Validation on client and server (required name/course, optional email format + age range, Mongo ObjectId checks, 400/404 handling)
+- Loading, error (with retry) and empty states in the UI
+- Environment-based config (`.env.example` provided for both sides); production serves API + frontend from one origin (see [DEPLOY.md](DEPLOY.md))
 
 ## Tech Stack
 
@@ -87,12 +90,17 @@ curl -X POST http://localhost:5000/api/students \
   -d '{"name":"Amit","course":"BCA"}'
 ```
 
-## Deployment (Render + MongoDB Atlas)
+## Deployment (Render + MongoDB Atlas, free)
 
-1. Create a free MongoDB Atlas cluster and copy its connection string.
-2. **Backend:** New Web Service → root directory `backend`, build `npm install`, start `npm start`. Set env vars `MONGO_URI` (Atlas string) and `PORT` (Render provides one).
-3. **Frontend:** New Static Site → root directory `frontend`, build `npm run build`, publish `dist`. Set `VITE_API_URL` to your backend URL.
-4. Open the frontend URL — the full app works end-to-end.
+One-click, single service: the `render.yaml` Blueprint builds the frontend and the backend serves API + UI from the same URL.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Atharva2565-glitch/mern-student-app)
+
+1. Create a free MongoDB Atlas (M0) cluster, a DB user, and a `0.0.0.0/0` network-access rule; copy the `mongodb+srv://…` connection string.
+2. Click the button above (or Render → **New + → Blueprint**), paste the connection string as `MONGO_URI` when prompted, and apply.
+3. Open the service URL — `/` is the app, `/health` confirms the DB connection.
+
+Full step-by-step with troubleshooting: **[DEPLOY.md](DEPLOY.md)**.
 
 ## License
 

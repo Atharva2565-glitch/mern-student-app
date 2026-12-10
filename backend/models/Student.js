@@ -15,6 +15,18 @@ const studentSchema = new mongoose.Schema(
       trim: true,
       maxlength: 60,
     },
+    // Optional contact details (validated in routes when present)
+    email: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      maxlength: 120,
+    },
+    age: {
+      type: Number,
+      min: 5,
+      max: 100,
+    },
   },
   {
     timestamps: true,
