@@ -4,6 +4,8 @@ A full-stack student management app: a React frontend talks to an Express + Mong
 
 ![MERN Student App — portfolio card](docs/card-screenshot.png)
 
+**Live demo:** https://mern-student-app-1.onrender.com/
+
 > Originally built as a college practical (Practical 8 — deploying a full-stack MERN app), then completed into a real CRUD application: students are stored in MongoDB (no hardcoded data), and the UI supports adding, editing and deleting records with loading, error and empty states.
 
 ## Features
